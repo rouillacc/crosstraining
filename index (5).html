@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Cross Training Collège - Cycle 4</title>
+    <style>
+        :root {
+            --primary: #FF6B00;
+            --secondary: #1E3A8A;
+            --bg-color: #F3F4F6;
+            --text-main: #1F2937;
+            --white: #FFFFFF;
+            --level1: #3B82F6;
+            --level2: #10B981;
+            --level3: #F59E0B;
+            --level4: #8B5CF6;
+            --bonus: #EA580C;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.5;
+        }
+
+        header {
+            background-color: var(--secondary);
+            color: var(--white);
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        header h1 { margin: 0; font-size: 1.3rem; text-transform: uppercase; }
+        header p { margin: 0.2rem 0 0 0; font-size: 0.9rem; font-weight: normal; color: #BFDBFE; }
+
+        .nav-wrapper {
+            background-color: var(--white);
+            border-bottom: 2px solid #E5E7EB;
+            position: sticky;
+            top: 65px; 
+            z-index: 99;
+            overflow-x: auto;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+            display: flex;
+        }
+        .nav-wrapper::-webkit-scrollbar { height: 4px; }
+        .nav-wrapper::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+        .nav-wrapper button {
+            display: inline-block;
+            padding: 1rem 1.2rem;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #6B7280;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .nav-wrapper button.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+        .nav-wrapper a.nav-btn-link {
+            display: inline-block;
+            padding: 1rem 1.2rem;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #0284C7;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        .nav-wrapper a.nav-btn-link:hover {
+            background-color: #F0F9FF;
+            border-bottom: 3px solid #0284C7;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 1.5rem auto;
+            padding: 0 1rem;
+            padding-bottom: 4rem;
+        }
+
+        .tab-content { display: none; animation: fadeIn 0.3s ease-in-out; }
+        .tab-content.active { display: block; }
+
+        h2.section-title {
+            color: var(--secondary);
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 0.5rem;
+            margin-top: 0;
+        }
+
+        details {
+            background: var(--white);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+        summary {
+            padding: 1.2rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            background-color: var(--white);
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 5px solid var(--secondary);
+        }
+        summary::-webkit-details-marker { display: none; }
+        summary::after { content: '+'; font-size: 1.5rem; color: var(--secondary); }
+        details[open] summary::after { content: '-'; }
+        
+        .details-content { padding: 1.2rem; border-top: 1px solid #E5E7EB; }
+
+        .affiche-atelier {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+            image-rendering: high-quality;
+            image-rendering: -webkit-optimize-contrast;
+        }
+
+        .level-block {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background-color: #F8FAFC;
+            border-radius: 6px;
+            border: 1px solid #E2E8F0;
+        }
+        .level-badge {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+        }
+        .n1 { background-color: var(--level1); }
+        .n2 { background-color: var(--level2); }
+        .n3 { background-color: var(--level3); }
+        .n4 { background-color: var(--level4); }
+
+        .no-rep {
+            background-color: #FEE2E2;
+            border-left: 4px solid #EF4444;
+            padding: 0.8rem;
+            margin: 0.8rem 0;
+            border-radius: 0 4px 4px 0;
+            font-size: 0.95rem;
+        }
+
+        .success-box {
+            background-color: #ECFCCB;
+            border-left: 5px solid #84CC16;
+            padding: 1rem;
+            border-radius: 6px;
+            margin: 1rem 0;
+            font-size: 0.95rem;
+            color: #3F6212;
+        }
+
+        /* ENCART OBJECTIFS DE SEANCE */
+        .obj-box {
+            background-color: #EEF2FF;
+            border-left: 5px solid #4F46E5;
+            padding: 1rem 1.2rem;
+            border-radius: 6px;
+            margin: 1rem 0 1.5rem 0;
+            font-size: 0.95rem;
+        }
+        .obj-box h4 { margin: 0 0 0.5rem 0; color: #3730A3; font-size: 1.1rem; }
+        .obj-box ul { margin: 0; padding-left: 1.2rem; }
+
+        .seance-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            margin-bottom: 1.5rem;
+        }
+        .seance-card h3 { color: var(--primary); margin-top: 0; }
+        
+        .prof-tip {
+            background-color: #E0F2FE;
+            border-left: 5px solid #0284C7;
+            padding: 1rem;
+            border-radius: 6px;
+            margin: 1rem 0;
+            font-size: 0.95rem;
+        }
+        .prof-tip h4 { margin: 0 0 0.5rem 0; color: #0369A1; font-size: 1.1rem; }
+
+        /* STYLE POUR LES JEUX ET DEFIS */
+        .game-block {
+            background-color: #FFF7ED;
+            border-left: 5px solid var(--bonus);
+            padding: 1.2rem;
+            border-radius: 6px;
+            margin: 1.5rem 0;
+            font-size: 0.95rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .game-block h4 { margin: 0 0 1rem 0; color: #9A3412; font-size: 1.15rem; text-transform: uppercase;}
+        .game-block p { margin-top: 0; margin-bottom: 1rem; line-height: 1.6; }
+        .game-block p:last-child { margin-bottom: 0; }
+        .game-block strong { color: #C2410C; }
+        .game-block ul { margin-top: 0.5rem; margin-bottom: 1rem; padding-left: 1.2rem; }
+
+        /* STYLE DES CHRONOMETRES INTEGRES */
+        .timer-container {
+            background-color: #1E293B;
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            margin: 1.5rem 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            position: relative;
+        }
+        .timer-container h4 { margin: 0 0 0.8rem 0; color: #38BDF8; font-size: 1.15rem; text-transform: uppercase; }
+        .timer-display { font-size: 3.8rem; font-weight: bold; font-family: 'Courier New', Courier, monospace; line-height: 1; margin-bottom: 0.5rem; color: #F8FAFC; }
+        .timer-round { font-size: 1.2rem; color: #94A3B8; margin-bottom: 1.2rem; font-weight: bold; }
+        .timer-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+        .timer-controls button {
+            padding: 0.75rem 1.2rem;
+            font-size: 0.95rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-start { background-color: #10B981; color: white; }
+        .btn-start:hover { background-color: #059669; }
+        .btn-pause { background-color: #F59E0B; color: white; }
+        .btn-pause:hover { background-color: #D97706; }
+        .btn-stop { background-color: #EF4444; color: white; }
+        .btn-stop:hover { background-color: #DC2626; }
+        .btn-fs { background-color: #475569; color: white; }
+        .btn-fs:hover { background-color: #334155; }
+
+        /* MODE PLEIN ECRAN POUR LES CHRONOS */
+        .timer-container:fullscreen,
+        .timer-container:-webkit-full-screen {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100vw;
+            height: 100vh;
+            margin: 0;
+            border-radius: 0;
+            padding: 2rem;
+        }
+        .timer-container:fullscreen h4,
+        .timer-container:-webkit-full-screen h4 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+        }
+        .timer-container:fullscreen .timer-display,
+        .timer-container:-webkit-full-screen .timer-display {
+            font-size: 22vw;
+            margin-bottom: 1.5rem;
+        }
+        .timer-container:fullscreen .timer-round,
+        .timer-container:-webkit-full-screen .timer-round {
+            font-size: 2.5rem;
+            margin-bottom: 2.5rem;
+        }
+        .timer-container:fullscreen .timer-controls button,
+        .timer-container:-webkit-full-screen .timer-controls button {
+            font-size: 1.4rem;
+            padding: 1.1rem 2rem;
+        }
+
+        /* CHRONO WOD 2 : COULEUR = NOTE */
+        .timer-grade { background-color: #0F172A; color: #FFFFFF; transition: background-color 0.4s, color 0.4s; }
+        .timer-grade h4, .timer-grade .timer-display, .timer-grade .timer-round { color: inherit; }
+        .grade-table { width: auto; margin: 1.2rem auto 0 auto; border-collapse: separate; border-spacing: 0 3px; background: transparent; font-size: 0.85rem; }
+        .grade-table td { border: none; padding: 0.25rem 1.2rem; font-weight: bold; min-width: 90px; border-top: 3px solid transparent; border-bottom: 3px solid transparent; }
+        .grade-table tr { opacity: 0.45; transition: opacity 0.2s; }
+        .grade-table tr.active { opacity: 1; }
+        .grade-table tr.active td { border-top-color: #FFFFFF; border-bottom-color: #FFFFFF; }
+        .grade-table tr.active td:first-child { border-left: 3px solid #FFFFFF; }
+        .grade-table tr.active td:last-child { border-right: 3px solid #FFFFFF; }
+        .timer-grade:fullscreen { overflow: auto; }
+        .timer-grade:-webkit-full-screen { overflow: auto; }
+        .timer-grade:fullscreen .timer-display { font-size: 16vw; margin-bottom: 1rem; }
+        .timer-grade:-webkit-full-screen .timer-display { font-size: 16vw; margin-bottom: 1rem; }
+        .timer-grade:fullscreen .grade-table { font-size: 1rem; margin-top: 1.5rem; }
+        .timer-grade:-webkit-full-screen .grade-table { font-size: 1rem; margin-top: 1.5rem; }
+
+        /* Variantes visuelles de chronos */
+        .timer-tabata { background-color: #064E3B; }
+        .timer-tabata h4 { color: #6EE7B7; }
+        .timer-amrap { background-color: #312E81; }
+        .timer-amrap h4 { color: #A5B4FC; }
+        .timer-death { background-color: #7F1D1D; }
+        .timer-death h4 { color: #FCA5A5; }
+        .timer-fortime { background-color: #0F172A; border: 2px solid #38BDF8; }
+        .timer-fortime h4 { color: #7DD3FC; }
+
+        .btn-download {
+            display: block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 1rem;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 1.5rem;
+            transition: 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .btn-download:hover { background-color: #152C69; }
+        
+        .btn-student {
+            display: inline-block;
+            background-color: #0284C7;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            white-space: nowrap;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-student:hover { background-color: #0369A1; }
+        
+        .btn-print {
+            background-color: #4F46E5;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            font-weight: bold;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            margin-top: 15px;
+            width: 100%;
+            text-align: center;
+        }
+        .btn-print:hover { background-color: #4338CA; }
+
+        .student-app-card {
+            background-color: #F0F9FF;
+            border-left: 5px solid #0284C7;
+            padding: 1.2rem;
+            border-radius: 6px;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .student-app-card div { flex: 1; min-width: 250px; }
+        .student-app-card h4 { margin: 0 0 0.5rem 0; color: #0369A1; font-size: 1.15rem; }
+        .student-app-card p { margin: 0; color: #0F172A; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            margin-bottom: 1.5rem;
+            background: white;
+            font-size: 0.85rem;
+        }
+        th, td { border: 1px solid #E5E7EB; padding: 0.6rem; text-align: center; }
+        th { background-color: var(--secondary); color: white; }
+        .text-left { text-align: left; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>💪 Cross Training - Collège</h1>
+        <p>EPS - Réaliser un projet d'entraînement et co-évaluer</p>
+    </header>
+
+    <div class="nav-wrapper">
+        <button class="active" onclick="openTab('tab-ateliers', this)">🏋️ Ateliers</button>
+        <button onclick="openTab('tab-s1', this)">S1: Découverte</button>
+        <button onclick="openTab('tab-s2', this)">S2: EMOM</button>
+        <button onclick="openTab('tab-s3', this)">S3: E2MOM</button>
+        <button onclick="openTab('tab-s4', this)">S4: AMRAP</button>
+        <button onclick="openTab('tab-s5', this)">S5: Death By</button>
+        <button onclick="openTab('tab-s6', this)">S6: Répétition</button>
+        <button onclick="openTab('tab-s7', this)">S7: Test</button>
+        <button onclick="openTab('tab-eval', this)">📝 ÉVALUATION OFFICIELLE</button>
+        <a href="https://rouillacc.github.io/crosst/" target="_blank" class="nav-btn-link">📱 App Élèves</a>
+    </div>
+
+    <div class="container">
+
+        <!-- ================= ONGLET ATELIERS ================= -->
+        <div id="tab-ateliers" class="tab-content active">
+            <h2 class="section-title">Guide Technique des 9 Ateliers</h2>
+            
+            <div class="student-app-card">
+                <div>
+                    <h4>📱 Application Web Élèves</h4>
+                    <p>Accès direct à l'interface distribuée aux élèves (chronos, affiches animées, etc.) sur GitHub Pages.</p>
+                </div>
+                <a href="https://rouillacc.github.io/crosst/" target="_blank" class="btn-student">
+                    Ouvrir l'App Élèves
+                </a>
+            </div>
+
+            <div class="prof-tip">
+                <h4>💡 Pédagogie de l'Atelier (Pour le Prof)</h4>
+                <p>Chaque atelier propose des niveaux progressifs. L'objectif n'est pas de faire le niveau le plus dur, mais <strong>le niveau adapté à soi</strong> pour ne pas dégrader la posture (le dos !). Si un élève dégrade sa posture, le juge doit crier "NO REP" (répétition annulée).</p>
+            </div>
+
+            <details><summary>Atelier 1 : Jumping Jack (Cardio)</summary>
+                <div class="details-content">
+                    <img src="https://drive.google.com/thumbnail?id=1UHkbUq4QUXcDkjc9PFMwv0mwaCM61YoC&sz=w2000" alt="Jumping Jack" class="affiche-atelier">
+                    <div class="level-block"><span class="level-badge n1">NIVEAU 1 : SANS LES BRAS</span><p>Mains fixes sur les hanches. Saut écartement des pieds.</p><div class="no-rep">NO REP : Mains quittant les hanches. Retombée lourde sur les talons. Genoux rentrants.</div></div>
+                    <div class="level-block"><span class="level-badge n2">NIVEAU 2 : CLASSIQUE</span><p>Saut coordonné. Contact franc des mains en haut.</p><div class="no-rep">NO REP : Absence de contact des mains en haut. Bras non coordonnés.</div></div>
+                    <div class="level-block"><span class="level-badge n3">NIVEAU 3 : CROSSOVER JACK</span><p>Bras en croix. Saut de croisement alterné (bras et jambes).</p><div class="no-rep">NO REP : Pas d'alternance D/G. Bras descendants sous les épaules.</div></div>
+                    <div class="level-block"><span class="level-badge n4">NIVEAU 4 : SQUAT JACK</span><p>Saut avec descente en squat complet, mains jointes au point bas.</p><div class="no-rep">NO REP : Squat trop haut. Buste couché en avant.</div></div>
+                </div>
+            </details>
+
+            <details><summary>Atelier 2 : Mountain Climber (Cardio/Gainage)</summary>
+                <div class="details-content">
+                    <img src="https://drive.google.com/thumbnail?id=1fJehZ7cytRqJIxe2T8xC6afcEilWuw_P&sz=w2000" alt="Mountain Climber" class="affiche-atelier">
+                    <div class="level-block"><span class="level-badge n1">NIVEAU 1 : PLANCHE ALTERNÉE</span><p>Planche haute. Amener un genou fléchi vers la poitrine en posant le pied.</p><div class="no-rep">NO REP : Bassin en toit ou dos creusé.</div></div>
+                    <div class="level-block"><span class="level-badge n2">NIVEAU 2 : PLANK LEG LIFT</span><p>Planche haute. Élévation d'une jambe tendue vers le haut.</p><div class="no-rep">NO REP : Genou qui se plie. Dos qui se creuse à la montée.</div></div>
+                    <div class="level-block"><span class="level-badge n3">NIVEAU 3 : LE TOUCH</span><p>Montée dynamique. Contact physique obligatoire genou sur coude.</p><div class="no-rep">NO REP : Genou ne touchant pas le bras. Bassin qui monte à l'impact.</div></div>
+                    <div class="level-block"><span class="level-badge n4">NIVEAU 4 : DYNAMIQUE CONTINU</span><p>Course explosive horizontale. Le pied avant ne touche JAMAIS le sol.</p><div class="no-rep">NO REP : Bassin oscillant haut/bas. Pied avant qui rebondit au sol.</div></div>
+                </div>
+            </details>
+
+            <details><summary>Atelier 3 : Burpees (Cardio)</summary>
+                <div class="details-content">
+                    <img src="https://drive.google.com/thumbnail?id=1Z5TML1MOryIVa68EiOO6BW59Ap9D3Hph&sz=w2000" alt="Burpees" class="affiche-atelier">
+                    <div class="level-block"><span class="level-badge n1">NIVEAU 1 : SPRAWL COOL</span><p>Décomposé en marchant : Mains au sol, reculer un pied après l'autre, ramener et se redresser.</p><div class="no-rep">NO REP : Descente sur les genoux. Précipitation sautée.</div></div>
+                    <div class="level-block"><span class="level-badge n2">NIVEAU 2 : SPRAWL</span><p>Jeté simultané des 2 pieds en planche. Retour groupé. Sans pompe, sans saut.</p></div>
+                    <div class="level-block"><span class="level-badge n3">NIVEAU 3 : SPRAWL JUMP</span><p>Idem N2 + saut vertical explosif à la fin avec claquement de mains en l'air.</p><div class="no-rep">NO REP : Absence de décollement visible des pieds.</div></div>
+                    <div class="level-block"><span class="level-badge n4">NIVEAU 4 : BURPEE COMPLET</span><p>Poitrine ET cuisses au sol. Remontée, saut vertical, frappe des mains.</p><div class="no-rep">NO REP : Poitrine ne touchant pas le sol. Buste qui s'effondre (dos creux).</div></div>
+                </div>
+            </details>
+
+            <details><summary>Atelier 4 : Air Squat (Bas du corps)</summary>
+                <div class="details-content">
+                    <img src="https://drive.google.com/thumbnail?id=1osaB_Lq4BvN-6FuxxFlFrKgGOmXuW01t&sz=w2000" alt="Squats" class="affiche-atelier">
+                    <div class="level-block"><span class="level-badge n1">NIVEAU 1 : ASSISTED SQUAT</span><p>Se tenir à un point fixe. Descente assistée, talons collés au sol.</p></div>
+                    <div class="level-block"><span class="level-badge n2">NIVEAU 2 : SQUAT COMPLET</span><p>Casser la parallèle (creux de la hanche sous le genou). Dos droit, talons ancrés.</p><div class="no-rep">NO REP : Descente insuffisante. Talons décollés. Buste couché.</div></div>
+                    <div class="level-block"><span class="level-badge n3">NIVEAU 3 : SQUAT JUMP</span><p>Squat complet + extension explosive vers le haut.</p></div>
+                    <div class="level-block"><span class="level-badge n4">NIVEAU 4 : SQUAT JUMP 180°</span><p>Squat complet + impulsion avec demi-tour strict (180°).</p></div>
+                </div>
+            </details>
+
+            <details><summary>Atelier 5 : Fentes Alternées (Jambes/Fessiers)</summary>
+                <div class="details-content">
+                    <img src="https://drive.google.com/thumbnail?id=1ZGU4KP4flUX84z-Kj_VWM1PK2sALtXIz&sz=w2000" alt="Fentes" class="affiche-atelier">
+                    <div class="level-block"><span class="level-badge n1">NIVEAU 1 : LUNGE EXTENSION</span><p>Grand pas arrière glissé. Abaisser le bassin sans choc.</p></div>
+                    <div class="level-block"><span class="level-badge n2">NIVEAU 2 : FRONT LUNGE POSE GENOU</span><p>Fente avant. "Baiser du genou" (contact très doux avec le sol).</p><div class="no-rep">NO REP : Genou arrière qui percute le sol violemment.</div></div>
+                    <div class="level-block"><span class="level-badge n3">NIVEAU 3 : DYNAMIQUE MARCHÉE</span><p>Déplacement continu en marchant vers l'avant. Le genou arrière frôle le sol, on ne marque pas l'arrêt au milieu.</p></div>
+                    <div class="level-block"><span class="level-badge n4">NIVEAU 4 : JUMPING LUNGE</span><p>Fentes sautées avec changement de jambes en l'air. Réception amortie.</p></div>
+                </div>
+            </details>
+
+            <details><summary>Atelier 6 : Push-up / Pompes (Haut du corps)</summary>
+                <div class="details-content">
+                    <img src="https://drive.google.com/thumbnail?id=1BALlDysqZKpwzOsr1G_PRlA1dTyEru-C&sz=w2000" alt="Pompes" class="affiche-atelier">
+                    <div class="level-block"><span class="level-badge n1">NIVEAU 1 : SHOULDER TOUCH</span><p>Planche haute sur les mains. Venir toucher l'épaule opposée sans dandiner les hanches.</p></div>
+                    <div class="level-block"><span class="level-badge n2">NIVEAU 2 : KNEE PUSH-UP</span><p>Pompes sur les genoux. Le bassin descend avec les épaules. Poitrine au sol.</p><div class="no-rep">NO REP : Position à "4 pattes".</div></div>
+                    <div class="level-block"><span class="level-badge n3">NIVEAU 3 : HAND-RELEASE</span><p>Sur les genoux. Descente complète, on pose le torse, on décolle les mains, on repousse d'un bloc.</p></div>
+                    <div class="level-block"><span class="level-badge n4">NIVEAU 4 : PUSH-UP CLASSIQUE</span><p>Sur la pointe des pieds. Descente monobloc, poitrine au sol, remontée stricte.</p></div>
+                </div>
+            </details>
+
+            <details><summary>Atelier 7 : Crunchs (Gainage/Tronc)</summary>
+                <div class="details-content">
+                    <img src="https://drive.google.com/thumbnail?id=1L0csZY9C-8xFBgTTLsrzW0xafH5XDaN7&sz=w2000" alt="Crunchs" class="affiche-atelier">
+                    <div class="level-block"><span class="level-badge n1">NIVEAU 1 : BASIC CRUNCH</span><p>Pieds au sol. On enroule le haut du dos. On ne tire JAMAIS sur la nuque.</p><div class="no-rep">NO REP : Mains tirant sur la nuque.</div></div>
+                    <div class="level-block"><span class="level-badge n2">NIVEAU 2 : FEET OFF 90°</span><p>Jambes en l'air, tibias parallèles au sol. Enroulement vers les genoux.</p></div>
+                    <div class="level-block"><span class="level-badge n3">NIVEAU 3 : RUSSIAN TWIST</span><p>Assis, buste à 45°. Talons décollés. Rotation des épaules pour toucher le sol de chaque côté.</p></div>
+                    <div class="level-block"><span class="level-badge n4">NIVEAU 4 : BUTTERFLY SIT-UP</span><p>Pieds en papillon. Toucher le sol derrière la tête, puis remonter complètement pour toucher ses pieds.</p></div>
+                </div>
+            </details>
+
+            <details><summary>Atelier 8 : Planche / Gainage</summary>
+                <div class="details-content">
+                    <img src="https://drive.google.com/thumbnail?id=1lMLRyOId7k2vckJ8j17Lsl1yKAgxOwgp&sz=w2000" alt="Gainage" class="affiche-atelier">
+                    <div class="level-block"><span class="level-badge n1">NIVEAU 1 : PLANK STEP OUT</span><p>Planche haute. Décaler une jambe tendue sur le côté sans glisser, ramener, alterner.</p></div>
+                    <div class="level-block"><span class="level-badge n2">NIVEAU 2 : PLANK JACKS</span><p>Planche haute. Saut simultané des deux pieds vers l'extérieur puis resserrage.</p></div>
+                    <div class="level-block"><span class="level-badge n3">NIVEAU 3 : MILITARY PLANK</span><p>Passer de la planche sur les coudes à la planche sur les mains de façon fluide. Bassin fixé.</p></div>
+                    <div class="level-block"><span class="level-badge n4">NIVEAU 4 : BIRD DOG PLANK</span><p>Décoller simultanément Bras D + Jambe G. Tenir 1 seconde parfaitement aligné. Alterner.</p></div>
+                </div>
+            </details>
+
+            <details><summary>Atelier 9 : Superman (Gainage dorsal)</summary>
+                <div class="details-content">
+                    <img src="https://drive.google.com/thumbnail?id=1G0gaN_YaVkTBbnPd08qO_xKk2MlBPfYY&sz=w2000" alt="Superman" class="affiche-atelier">
+                    <div class="prof-tip">
+                        <h4>💡 Astuce de Juge</h4>
+                        <p>Pour le Superman, le juge compte : <strong>"Un... Deux... Validé !"</strong>. Le temps sous tension statique est obligatoire pour valider la rep.</p>
+                    </div>
+                    <div class="level-block"><span class="level-badge n1">NIVEAU 1 : SUPERMAN FIRST</span><p>À plat ventre. Seuls la tête et le buste décollent.</p></div>
+                    <div class="level-block"><span class="level-badge n2">NIVEAU 2 : ALTERNÉ CROISÉ</span><p>Élévation Bras Droit + Jambe Gauche. On maintient 2 secondes, puis on change de diagonale.</p></div>
+                    <div class="level-block"><span class="level-badge n3">NIVEAU 3 : L-VARIATION / CHANDELIER</span><p>Bras à 90° (chandelier). Buste ET cuisses décollent. Resserrement des omoplates.</p></div>
+                    <div class="level-block"><span class="level-badge n4">NIVEAU 4 : SUPERMAN HOLD / COMPLET</span><p>Banane complète. Buste, bras tendus devant, cuisses décollées. Maintien parfait 2 secondes.</p></div>
+                </div>
+            </details>
+        </div>
+
+        <!-- ================= SÉANCE 1 ================= -->
+        <div id="tab-s1" class="tab-content">
+            <h2 class="section-title">Séance 1 : Découverte & Prise de repères</h2>
+
+            <div class="obj-box">
+                <h4>🎯 Objectifs de la séance</h4>
+                <ul>
+                    <li>Découvrir les formats <strong>Tabata</strong> et <strong>EMOM</strong> et maîtriser les postures sécuritaires de base (Squat, Planche, Push-Up).</li>
+                    <li>Valider les pré-requis posturaux (moins de 6 No Rep au Tabata) et s'initier au rôle de <strong>Juge</strong>.</li>
+                </ul>
+            </div>
+
+            <div class="prof-tip" style="background-color: #ECFDF5; border-left-color: #10B981;">
+                <h4>👨‍🏫 Fiche Pédagogique (Support Collègues)</h4>
+                <p>Retrouvez le document complet de la leçon issu du Google Drive.</p>
+                <a href="https://drive.google.com/file/d/1uRydAn-hrP5fPQM9a0yjplHWO1oewQhP/view?usp=sharing" target="_blank" class="btn-student" style="background-color: #10B981; margin-top: 5px;">
+                    📄 Ouvrir le PDF de la Leçon 1
+                </a>
+            </div>
+            
+            <div class="prof-tip">
+                <h4>💡 Explicatif pour le Prof : Le format TABATA</h4>
+                <p>Format musical parfait pour l'échauffement ou le cardio. Principe : <strong>20 secondes de travail très intense / 10 secondes de repos absolu.</strong> On répète ça 8 fois (4 minutes par musique).</p>
+                <h4>💡 Explicatif pour le Prof : L'EMOM</h4>
+                <p><strong>Every Minute On the Minute :</strong> L'élève a 1 minute pour faire un nombre précis de répétitions (ex: 20 Squats). S'il a fini au bout de 40 secondes, les 20s restantes sont son temps de repos. Ça force l'élève à ne pas trainer !</p>
+            </div>
+
+            <div class="seance-card">
+                <h3>1. Échauffement (15 min)</h3>
+                <ul>
+                    <li>Mobilité articulaire classique (chevilles, genoux, bassin, épaules).</li>
+                    <li><strong>Application pratique Tabata (4 minutes) :</strong> 
+                        <br><i>Format 20s effort / 10s repos. À répéter 2 fois.</i>
+                        <ul>
+                            <li>Intervalle 1 : Jumping Jacks</li>
+                            <li>Intervalle 2 : Planche statique sur les coudes</li>
+                            <li>Intervalle 3 : Air Squats (lents)</li>
+                            <li>Intervalle 4 : Mountain Climbers</li>
+                        </ul>
+                        <div class="success-box">✅ <strong>Validation des pré-requis :</strong> À la fin de ce Tabata, l'élève doit avoir cumulé <strong>moins de 6 "No Rep" au total</strong> pour valider sa maîtrise des postures avant de passer à la suite.</div>
+                    </li>
+                </ul>
+
+                <!-- CHRONO TABATA S1 -->
+                <div class="timer-container timer-tabata">
+                    <h4>⏱️ Chrono TABATA - 4 Minutes (20s Effort / 10s Repos)</h4>
+                    <div class="timer-display" id="timer-display-tabata-s1">00:20</div>
+                    <div class="timer-round" id="timer-round-tabata-s1">Prêt - Round 1 / 8</div>
+                    <div class="timer-controls">
+                        <button class="btn-start" onclick="startTabata('tabata-s1')">▶️ Démarrer</button>
+                        <button class="btn-stop" onclick="resetTabata('tabata-s1')">⏹️ Réinitialiser</button>
+                        <button class="btn-fs" onclick="toggleFullscreen(this)">⛶ Plein écran</button>
+                    </div>
+                </div>
+                
+                <h3>2. Corps de Séance : Skills & EMOM (40 min)</h3>
+                <ul>
+                    <li><strong>Apprentissage (20 min) :</strong> Placer les élèves par 2. On explique les postures de sécurité du Squat (talons au sol, dos droit) et de la Planche (pas de dos creux). Les élèves se testent et se corrigent.</li>
+                    <li><strong>WOD EMOM 5 minutes (20 min) :</strong> 
+                        <ul>
+                            <li>Ateliers tournants : Squat, Planche, Push-Up.</li>
+                            <li>L'élève "Athlète" choisit son niveau de difficulté et son <strong>contrat de répétitions (10, 15, ou 20 reps à faire dans la minute)</strong>. Le "Juge" compte et veille aux postures. Changement de rôle toutes les 5 minutes.</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <!-- CHRONO EMOM 5 MIN S1 -->
+                <div class="timer-container">
+                    <h4>⏱️ Chrono EMOM - 5 Minutes (Bip chaque minute)</h4>
+                    <div class="timer-display" id="timer-display-emom-s1">05:00</div>
+                    <div class="timer-round" id="timer-round-emom-s1">Minute 1 / 5</div>
+                    <div class="timer-controls">
+                        <button class="btn-start" onclick="startIntervalTimer('emom-s1', 300, 60, 'Minute')">▶️ Démarrer</button>
+                        <button class="btn-stop" onclick="resetIntervalTimer('emom-s1', 300, 5, 'Minute')">⏹️ Réinitialiser</button>
+                        <button class="btn-fs" onclick="toggleFullscreen(this)">⛶ Plein écran</button>
+                    </div>
+                </div>
+
+                <div class="game-block">
+                    <h4>🔥 SITUATIONS LUDIQUES & DÉFIS DÉTAILLÉS</h4>
+                    
+                    <p><strong>1. Le Miroir et l'Inspecteur (15 min) - Apprendre à juger :</strong><br>
+                    <em>Le principe :</em> Dédramatiser l'erreur et forcer l'observation stricte. Par binômes, l'élève A (l'athlète) fait face à B (l'inspecteur).<br>
+                    <em>Le déroulé :</em> L'athlète A doit réaliser une série de 5 répétitions (ex: Air Squat). Avant de commencer, A décide secrètement d'insérer 1 ou 2 "No Rep" volontaires (ex: décoller les talons, ou le dos rond). L'élève B doit repérer la faute, crier "NO REP", et <strong>surtout expliquer pourquoi</strong>. On inverse ensuite les rôles.<br>
+                    <em>Variante :</em> Le prof se place dans le dos de l'inspecteur B et fait un signe discret (pouce en bas) à l'athlète A pour qu'il déclenche la mauvaise répétition au moment voulu.</p>
+
+                    <p><strong>2. La Chaise Infernale (15 min) - Défi de cohésion :</strong><br>
+                    <em>Le principe :</em> Un élève "débloque" le droit de travailler pour le reste de son équipe grâce à son gainage.<br>
+                    <em>Le déroulé pas-à-pas :</em><br>
+                    - Faire des équipes de 4 élèves.<br>
+                    - <strong>Élève 1</strong> se met en position de "chaise" contre un mur (dos plat, genoux à 90°).<br>
+                    - <strong>Élèves 2, 3 et 4</strong> se placent au centre et doivent réaliser un maximum de répétitions d'un exercice (ex: faire des passes avec un medecine-ball, ou cumuler des Jumping Jacks).<br>
+                    - <strong>La règle d'or :</strong> Les élèves 2, 3 et 4 ne peuvent accumuler des points <strong>QUE</strong> si l'Élève 1 tient sa chaise parfaitement. Si l'Élève 1 lâche ou glisse, le prof siffle et toute l'équipe doit s'arrêter ("Freeze !").<br>
+                    - <strong>Rotation :</strong> Dès que la chaise lâche, on fait tourner les rôles immédiatement. L'objectif final est de faire le plus gros score d'équipe en 8 minutes chrono.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= SÉANCE 2 ================= -->
+        <div id="tab-s2" class="tab-content">
+            <h2 class="section-title">Séance 2 : Cardio-Training & EMOM long</h2>
+
+            <div class="obj-box">
+                <h4>🎯 Objectifs de la séance</h4>
+                <ul>
+                    <li>Apprendre à <strong>lisser son effort</strong> sur un EMOM long (8 à 10 min) sans partir trop vite.</li>
+                    <li>Maîtriser les critères de réussite des Jumping Jacks, Mountain Climbers et <strong>Fentes (Lunges)</strong>.</li>
+                    <li>Coopérer en équipe de 4 sur un format relais avec contrainte d'engagement minimal.</li>
+                </ul>
+            </div>
+
+            <div class="prof-tip" style="background-color: #ECFDF5; border-left-color: #10B981;">
+                <h4>👨‍🏫 Fiche Pédagogique (Support Collègues)</h4>
+                <p>Retrouvez le document complet de la leçon issu du Google Drive.</p>
+                <a href="https://drive.google.com/file/d/1sFoBntXezxLNatgrl2mxHSfG23cuOCMh/view" target="_blank" class="btn-student" style="background-color: #10B981; margin-top: 5px;">
+                    📄 Ouvrir le PDF de la Leçon 2
+                </a>
+            </div>
+
+            <div class="prof-tip">
+                <h4>💡 L'objectif du prof aujourd'hui :</h4>
+                <p>Éviter le "départ canon". Les élèves veulent souvent sprinter la 1ère minute de l'EMOM, mais ils explosent à la 3ème. Le rôle du juge/coach est de les forcer à <strong>lisser leur effort</strong> pour être réguliers sur tout le bloc de temps.</p>
+            </div>
+
+            <div class="seance-card">
+                <h3>1. Échauffement (15 min)</h3>
+                <ul>
+                    <li>Course rythmée (pas chassés, montées de genoux, talons fesses).</li>
+                    <li>Mobilisation poignets (pour les Mountain Climbers et Sprawls) et hanches (pour les Fentes).</li>
+                </ul>
+
+                <h3>2. Corps de Séance (50 min)</h3>
+                <ul>
+                    <li><strong>Skills du jour (20 min) :</strong> Découverte des niveaux 1 à 4 des Jumping Jacks, Mountain Climbers et <strong>Fentes (Lunges)</strong>. Explication des No Reps spécifiques.</li>
+                    <li><strong>WOD EMOM "Cardio & Jambes" (8 à 10 minutes par élève) :</strong> 
+                        <ul>
+                            <li><strong>Le Contrat :</strong> L'élève choisit son contrat exact <strong>(10, 15, ou 20 répétitions)</strong> par exercice. Chaque minute, réaliser à la suite : (Jumping Jacks) + (Mountain Climbers) + <strong>(Fentes alternées)</strong> selon le contrat choisi.</li>
+                            <li>Si un élève n'arrive pas à finir son contrat dans la minute, il doit revoir son contrat à la baisse à la minute suivante.</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <!-- CHRONO EMOM 10 MIN S2 -->
+                <div class="timer-container">
+                    <h4>⏱️ Chrono EMOM - 10 Minutes (Bip chaque minute)</h4>
+                    <div class="timer-display" id="timer-display-emom-s2">10:00</div>
+                    <div class="timer-round" id="timer-round-emom-s2">Minute 1 / 10</div>
+                    <div class="timer-controls">
+                        <button class="btn-start" onclick="startIntervalTimer('emom-s2', 600, 60, 'Minute')">▶️ Démarrer</button>
+                        <button class="btn-stop" onclick="resetIntervalTimer('emom-s2', 600, 10, 'Minute')">⏹️ Réinitialiser</button>
+                        <button class="btn-fs" onclick="toggleFullscreen(this)">⛶ Plein écran</button>
+                    </div>
+                </div>
+
+                <div class="game-block">
+                    <h4>🔥 SITUATION LUDIQUE & DÉFI</h4>
+                    <p><strong>Le Relais par Équipe (15 min) :</strong> Par équipe de 4 élèves. L'équipe doit réaliser un total de <strong>100 Jumping Jacks, 100 Squats, 50 Gainage Tap (ex: Shoulder touch), et 50 Sprawls</strong> le plus vite possible.<br>
+                    <em>Règle d'or :</em> Chaque élève de l'équipe <strong>doit faire au minimum 5 répétitions</strong> pour chaque exercice. Ils s'organisent comme ils veulent pour leurs relais !</p>
+                </div>
+
+                <!-- CHRONO FOR TIME RELAIS S2 -->
+                <div class="timer-container timer-fortime">
+                    <h4>⏱️ Chrono FOR TIME - Relais Équipe de 4</h4>
+                    <div class="timer-display" id="timer-display-ft-s2">00:00</div>
+                    <div class="timer-round" id="timer-round-ft-s2">Prêt à chronométrer</div>
+                    <div class="timer-controls">
+                        <button class="btn-start" onclick="startForTime('ft-s2')">▶️ Démarrer</button>
+                        <button class="btn-pause" onclick="pauseForTime('ft-s2')">⏸️ Stop / Arrivée</button>
+                        <button class="btn-stop" onclick="resetForTime('ft-s2')">⏹️ Réinitialiser</button>
+                        <button class="btn-fs" onclick="toggleFullscreen(this)">⛶ Plein écran</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= SÉANCE 3 ================= -->
+        <div id="tab-s3" class="tab-content">
+            <h2 class="section-title">Séance 3 : Chaînes Croisées & E2MOM</h2>
+
+            <div class="obj-box">
+                <h4>🎯 Objectifs de la séance</h4>
+                <ul>
+                    <li>Découvrir le format <strong>E2MOM 10 minutes</strong> (format exact du WOD 1 de l'évaluation finale).</li>
+                    <li>Maîtriser le gainage dorsal (<strong>Superman</strong>) et abdominal (<strong>Crunchs</strong>) sans compensation.</li>
+                    <li>Maintenir un gainage propre sous fatigue cardiaque (défi Biathlon).</li>
+                </ul>
+            </div>
+
+            <div class="prof-tip" style="background-color: #ECFDF5; border-left-color: #10B981;">
+                <h4>👨‍🏫 Fiche Pédagogique (Support Collègues)</h4>
+                <p>Retrouvez le document complet de la leçon issu du Google Drive.</p>
+                <a href="https://drive.google.com/file/d/1JqLVXb9vOHggSat2Kix_m5tON73o4c3M/view?usp=sharing" target="_blank" class="btn-student" style="background-color: #10B981; margin-top: 5px;">
+                    📄 Ouvrir le PDF de la Leçon 3
+                </a>
+            </div>
+            
+            <div class="prof-tip">
+                <h4>💡 Lexique Prof : L'E2MOM</h4>
+                <p><strong>Every 2 Minutes On the Minute :</strong> Même mécanique que l'EMOM, mais le chrono sonne toutes les <strong>2 minutes</strong>. Cela donne le temps d'enchaîner un combo de 3 ou 4 ateliers d'affilée (circuit) et d'avoir une récupération plus longue à la fin de la série.</p>
+            </div>
+
+            <div class="seance-card">
+                <h3>1. Échauffement (15 min)</h3>
+                <ul>
+                    <li>Éveil myofascial, réveil musculaire lent dans le gymnase.</li>
+                    <li>Activation lombaire au sol douce (Superman N1).</li>
+                </ul>
+
+                <h3>2. Corps de Séance (50 min)</h3>
+                <ul>
+                    <li><strong>Skills (20 min) :</strong> Apprentissage sécuritaire du <strong>Superman (gainage dorsal)</strong>, des <strong>Crunchs</strong> et révision de la <strong>Planche</strong>. Le juge s'entraîne à compter le temps sous tension (pour le Superman).</li>
+                    <li><strong>WOD E2MOM (10 minutes / 5 départs de 2 min) :</strong> 
+                        <ul>
+                            <li><strong>C'est le format exact de l'évaluation finale.</strong> Un départ toutes les 2 minutes.</li>
+                            <li><strong>Le Contrat :</strong> L'athlète choisit un mouvement dans chaque famille. Il choisit un contrat global : <strong>20, 30, ou 40 reps au total</strong> par bloc de 2 minutes. <br>
+                            <em>Exemple de contrat validé (30 reps) : 15 Air Squats + 10 Crunchs + 5 Superman.</em></li>
+                            <li>L'élève doit accomplir son contrat dans les 2 minutes, se reposer, et recommencer 5 fois.</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <!-- CHRONOMETRE INTEGRE S3 -->
+                <div class="timer-container">
+                    <h4>⏱️ Chrono E2MOM - 10 Minutes (Bip chaque minute / 5 Tours de 2')</h4>
+                    <div class="timer-display" id="timer-display-s3">10:00</div>
+                    <div class="timer-round" id="timer-round-s3">Tour 1 / 5</div>
+                    <div class="timer-controls">
+                        <button class="btn-start" onclick="startIntervalTimer('s3', 600, 120, 'Tour')">▶️ Démarrer</button>
+                        <button class="btn-stop" onclick="resetIntervalTimer('s3', 600, 5, 'Tour')">⏹️ Réinitialiser</button>
+                        <button class="btn-fs" onclick="toggleFullscreen(this)">⛶ Plein écran</button>
+                    </div>
+                </div>
+
+                <div class="game-block">
+                    <h4>🔥 SITUATION LUDIQUE & DÉFI</h4>
+                    <p><strong>Le Biathlon Cross-Training (20 min) :</strong> Relais par équipe de 3. L'élève sprinte sur 15 mètres, arrive sur son tapis et doit "tirer" (comme au biathlon). Le tir = tenir un Superman parfait pendant 15 secondes chronométrées par le juge. S'il tremble ou fait "No Rep" avant, il part faire un tour de pénalité (5 burpees) avant de taper dans la main du relayeur. Oblige à gainer sous fatigue cardio.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= SÉANCE 4 ================= -->
+        <div id="tab-s4" class="tab-content">
+            <h2 class="section-title">Séance 4 : Cardio-Puissance & AMRAP</h2>
+
+            <div class="obj-box">
+                <h4>🎯 Objectifs de la séance</h4>
+                <ul>
+                    <li>Découvrir le format <strong>AMRAP classique (10 min)</strong> et gérer son allure en continu sans pause imposée.</li>
+                    <li>Dédramatiser et sécuriser l'exécution des <strong>Burpees</strong> (ou Sprawls selon son niveau).</li>
+                    <li>Savoir compter un score en "Tours + Répétitions" tout en restant strict sur les No Rep.</li>
+                </ul>
+            </div>
+
+            <div class="prof-tip" style="background-color: #ECFDF5; border-left-color: #10B981;">
+                <h4>👨‍🏫 Fiche Pédagogique (Support Collègues)</h4>
+                <p>Retrouvez le document complet de la leçon issu du Google Drive.</p>
+                <a href="https://drive.google.com/file/d/1KEzkKJ2m0to5zfCkujntFnix11_WAWBv/view?usp=sharing" target="_blank" class="btn-student" style="background-color: #10B981; margin-top: 5px;">
+                    📄 Ouvrir le PDF de la Leçon 4
+                </a>
+            </div>
+            
+            <div class="prof-tip">
+                <h4>💡 Lexique Prof : AMRAP et For Time</h4>
+                <ul>
+                    <li><strong>AMRAP (As Many Rounds As Possible) :</strong> Chrono fixe. L'élève doit faire le plus de tours possibles de son circuit sans pause obligatoire. L'élève gère sa propre fatigue.</li>
+                    <li><strong>For Time :</strong> Quantité fixe de travail à réaliser. Le but est de finir le plus vite possible.</li>
+                </ul>
+            </div>
+
+            <div class="seance-card">
+                <h3>1. Échauffement (15 min)</h3>
+                <ul>
+                    <li>Préparation aux Burpees : passage du sol à debout (Sprawl doux), position de l'ours (bear crawl).</li>
+                </ul>
+
+                <h3>2. Corps de Séance : Apprentissage & AMRAP (50 min)</h3>
+                <ul>
+                    <li><strong>Skills Burpees (10 min) :</strong> Dédramatiser la chute au sol. Expliquer que les mains se posent à plat sous les épaules, et qu'on remonte pieds écartés pour préserver le dos.</li>
+                    <li><strong>WOD "AMRAP CLASSIQUE" (25 min) :</strong> 
+                        <p>Par binômes (1 Athlète / 1 Juge). L'athlète a <strong>10 Minutes</strong> au chronomètre pour réaliser <strong>le plus de tours possibles</strong> du circuit suivant :</p>
+                        
+                        <div style="background-color: #F8FAFC; border: 1px solid #E2E8F0; padding: 1rem; border-radius: 6px; margin: 10px 0;">
+                            <strong style="color:#1E3A8A;">LE CIRCUIT (1 Tour complet) :</strong>
+                            <ul style="margin-top: 5px; margin-bottom: 0;">
+                                <li><strong>5 Burpees</strong> (ou Sprawls selon le niveau)</li>
+                                <li><strong>10 Air Squats</strong></li>
+                                <li><strong>15 Crunchs</strong> (ou Russian Twist)</li>
+                                <li><strong>20 Jumping Jacks</strong></li>
+                            </ul>
+                        </div>
+                        
+                        <p><em>Le rôle du Juge :</em> Il note sur une ardoise chaque tour terminé (Rounds) par son partenaire et annonce clairement les "No Rep". Si le chrono sonne à la fin des 10 minutes au milieu d'un tour, il note les répétitions en plus. <br><i>Exemple de score final : "4 Tours + 12 reps".</i></p>
+                    </li>
+                </ul>
+
+                <!-- CHRONOMETRE INTEGRE S4 (AMRAP 10 MIN) -->
+                <div class="timer-container timer-amrap">
+                    <h4>⏱️ Chrono AMRAP - 10 Minutes (Bip chaque minute)</h4>
+                    <div class="timer-display" id="timer-display-amrap-s4">10:00</div>
+                    <div class="timer-round" id="timer-round-amrap-s4" style="color: #A5B4FC;">Tourne à ton rythme !</div>
+                    <div class="timer-controls">
+                        <button class="btn-start" style="background-color: #4F46E5;" onclick="startAMRAP('amrap-s4', 600)">▶️ Démarrer</button>
+                        <button class="btn-stop" style="background-color: #E11D48;" onclick="resetAMRAP('amrap-s4', 600)">⏹️ Réinitialiser</button>
+                        <button class="btn-fs" onclick="toggleFullscreen(this)">⛶ Plein écran</button>
+                    </div>
+                </div>
+
+                <div class="game-block">
+                    <h4>🔥 SITUATION LUDIQUE & DÉFI</h4>
+                    <p><strong>Le Relais "I Go, You Go" (15 min) :</strong> Binômes de même niveau. Le chrono tourne (6 minutes). L'élève A fait 3 Burpees le plus vite possible. Dès qu'il a fini, il tape dans la main de B qui fait ses 3 Burpees. Sprint permanent, temps mort très court, oblige les élèves à se dépasser en transfert d'énergie !</p>
+                </div>
+
+                <!-- CHRONO RELAIS 6 MIN S4 -->
+                <div class="timer-container timer-amrap">
+                    <h4>⏱️ Chrono Relais "I Go, You Go" - 6 Minutes</h4>
+                    <div class="timer-display" id="timer-display-relais-s4">06:00</div>
+                    <div class="timer-round" id="timer-round-relais-s4" style="color: #A5B4FC;">Relais rapide en binôme !</div>
+                    <div class="timer-controls">
+                        <button class="btn-start" style="background-color: #4F46E5;" onclick="startAMRAP('relais-s4', 360)">▶️ Démarrer</button>
+                        <button class="btn-stop" style="background-color: #E11D48;" onclick="resetAMRAP('relais-s4', 360)">⏹️ Réinitialiser</button>
+                        <button class="btn-fs" onclick="toggleFullscreen(this)">⛶ Plein écran</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= SÉANCE 5 ================= -->
+        <div id="tab-s5" class="tab-content">
+            <h2 class="section-title">Séance 5 : Gestion de crise & "Death By"</h2>
+
+            <div class="obj-box">
+                <h4>🎯 Objectifs de la séance</h4>
+                <ul>
+                    <li>Gérer la montée de la fatigue (acidose) sans dégrader sa posture sur le format <strong>Death By</strong>.</li>
+                    <li>Se tester sur le <strong>Team WOD 170 Reps For Time</strong> (format exact du WOD 2 de l'évaluation) et optimiser les relais.</li>
+                    <li>Affiner sa connaissance de soi pour choisir un contrat réaliste (Poker des Contrats).</li>
+                </ul>
+            </div>
+            
+            <div class="prof-tip">
+                <h4>💡 Pédagogie : Le format "Death By" (La mort subite)</h4>
+                <p>Format psychologique très ludique. Un bip retentit toutes les minutes.<br>
+                Minute 1 = 1 répétition à faire. Minute 2 = 2 reps. Minute 10 = 10 reps, etc.<br>
+                Le temps de repos diminue. Le jeu s'arrête (mort subite) quand l'élève n'arrive plus à finir ses reps dans le temps imparti. Le juge doit annuler les reps moches, rajoutant du stress !</p>
+            </div>
+
+            <div class="seance-card">
+                <h3>1. Échauffement (15 min)</h3>
+                <ul>
+                    <li>Tabata dynamique : corde à sauter (ou jumping jacks) et squats légers.</li>
+                    <div class="success-box">✅ <strong>Validation des pré-requis :</strong> À la fin de ce Tabata, l'élève doit avoir cumulé <strong>moins de 6 "No Rep" au total</strong> pour valider sa maîtrise des postures sous fatigue.</div>
+                </ul>
+
+                <h3>2. Corps de Séance (50 min)</h3>
+                <ul>
+                    <li><strong>Épreuve "Death By" (20 min) :</strong>
+                        <ul>
+                            <li><strong>Pénalité croissante :</strong> Chaque minute commence par des <strong>Burpees obligatoires</strong> (<strong>4</strong> de la min 1 à 10, <strong>5</strong> de la min 11 à 15, puis <strong>6</strong> de la min 16 à 20), suivis du nombre croissant de Squats (ou Fentes).</li>
+                            <li>Le juge observe la dégradation de la posture (acidose). S'il y a un dos rond = No rep.</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <!-- CHRONO DEATH BY S5 -->
+                <div class="timer-container timer-death">
+                    <h4>⏱️ Chrono DEATH BY - 20 Min (Pénalité croissante 4 / 5 / 6 Burpees)</h4>
+                    <div class="timer-display" id="timer-display-death-s5">01:00</div>
+                    <div class="timer-round" id="timer-round-death-s5" style="color: #FCA5A5;">Minute 1 : 4 Burpees + 1 Rep</div>
+                    <div class="timer-controls">
+                        <button class="btn-start" onclick="startDeathBy('death-s5')">▶️ Démarrer</button>
+                        <button class="btn-stop" onclick="resetDeathBy('death-s5')">⏹️ Arrêter / Reset</button>
+                        <button class="btn-fs" onclick="toggleFullscreen(this)">⛶ Plein écran</button>
+                    </div>
+                </div>
+
+                <ul>
+                    <li><strong>Team WOD - 170 Reps For Time (30 min) :</strong>
+                        <ul>
+                            <li>En équipe de 2, relais libre. Les élèves se testent sur le format exact de l'évaluation finale.</li>
+                            <li>40 Mountain Climbers, 20 Push Up, 30 Squats, 80 Jumping Jacks.</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <!-- CHRONO FOR TIME S5 -->
+                <div class="timer-container timer-fortime">
+                    <h4>⏱️ Chrono FOR TIME - Team WOD 170 Reps</h4>
+                    <div class="timer-display" id="timer-display-ft-s5">00:00</div>
+                    <div class="timer-round" id="timer-round-ft-s5">Prêt à chronométrer</div>
+                    <div class="timer-controls">
+                        <button class="btn-start" onclick="startForTime('ft-s5')">▶️ Démarrer</button>
+                        <button class="btn-pause" onclick="pauseForTime('ft-s5')">⏸️ Stop / Arrivée</button>
+                        <button class="btn-stop" onclick="resetForTime('ft-s5')">⏹️ Réinitialiser</button>
+                        <button class="btn-fs" onclick="toggleFullscreen(this)">⛶ Plein écran</button>
+                    </div>
+                </div>
+                
+                <div class="game-block">
+                    <h4>🔥 SITUATION LUDIQUE & DÉFI</h4>
+                    <p><strong>Le Poker des Contrats (15 min) :</strong> Par binômes. L'athlète tire au sort ou lance des dés pour un exercice et un nombre de reps (ex: 20 Pompes). Avant de démarrer, il doit annoncer à son juge s'il s'en sent capable en 1 minute. S'il réussit, il gagne 1 pt. S'il échoue, il perd 1 pt. Prépare parfaitement au choix de contrat (et à l'ego) pour l'évaluation !</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= SÉANCE 6 ================= -->
+        <div id="tab-s6" class="tab-content">
+            <h2 class="section-title">Séance 6 : Répétition Générale (Test)</h2>
+
+            <div class="obj-box">
+                <h4>🎯 Objectifs de la séance</h4>
+                <ul>
+                    <li>Prendre en charge son <strong>échauffement en autonomie</strong> (évalué sur 4 pts le jour J).</li>
+                    <li>Simuler les 2 épreuves officielles (WOD 1 E2MOM + WOD 2 Team WOD) pour <strong>valider son contrat définitif</strong>.</li>
+                    <li>Fiabiliser son regard de juge (défi Piège ton Juge).</li>
+                </ul>
+            </div>
+            
+            <div class="prof-tip">
+                <h4>💡 Conseils pour l'évaluation</h4>
+                <p>C'est la répétition générale. Les élèves testent leur choix de niveaux (1, 2, 3) et leur choix de contrat (20, 30, 40) pour le WOD 1 afin de voir s'ils tiennent les 10 minutes sans exploser en "No Rep".</p>
+            </div>
+
+            <div class="seance-card">
+                <h3>1. Échauffement (15 min)</h3>
+                <ul>
+                    <li>Échauffement pris en charge <strong>en autonomie</strong> par l'athlète (le juge regarde si c'est bien fait, car cela comptera sur 4 points à l'évaluation).</li>
+                </ul>
+
+                <h3>2. Corps de Séance : Les 2 épreuves (50 min)</h3>
+                <ul>
+                    <li><strong>Simulation de l'Épreuve 1 - Individuel (30 min) :</strong>
+                        <ul>
+                            <li>Format : E2MOM 10 min (5 tours de 2 minutes).</li>
+                            <li>L'élève teste son contrat. Doit-il baisser la difficulté pour ne pas faire de "No Rep" ? Doit-il baisser son nombre de répétitions (passer de 40 à 30 reps) ?</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <!-- CHRONOMETRE INTEGRE S6 (E2MOM) -->
+                <div class="timer-container">
+                    <h4>⏱️ Chrono WOD 1 : E2MOM - 10 Minutes (Bip chaque minute / 5 Tours de 2')</h4>
+                    <div class="timer-display" id="timer-display-s6">10:00</div>
+                    <div class="timer-round" id="timer-round-s6">Tour 1 / 5</div>
+                    <div class="timer-controls">
+                        <button class="btn-start" onclick="startIntervalTimer('s6', 600, 120, 'Tour')">▶️ Démarrer</button>
+                        <button class="btn-stop" onclick="resetIntervalTimer('s6', 600, 5, 'Tour')">⏹️ Réinitialiser</button>
+                        <button class="btn-fs" onclick="toggleFullscreen(this)">⛶ Plein écran</button>
+                    </div>
+                </div>
+
+                <ul>
+                    <li><strong>Simulation de l'Épreuve 2 - Team WOD (20 min) :</strong>
+                        <ul>
+                            <li>Format imposé : 170 répétitions par équipe.</li>
+                            <li>40 MC + 20 Pompes + 30 Squats + 80 JJ. Ils testent leur communication d'équipe.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Validation :</strong> À la fin de l'heure, l'élève valide et signe son contrat définitif pour l'évaluation de la semaine prochaine.</li>
+                </ul>
+
+                <!-- CHRONO FOR TIME S6 -->
+                <div class="timer-container timer-fortime">
+                    <h4>⏱️ Chrono WOD 2 : FOR TIME - Team WOD 170 Reps</h4>
+                    <div class="timer-display" id="timer-display-ft-s6">00:00</div>
+                    <div class="timer-round" id="timer-round-ft-s6">Prêt à chronométrer</div>
+                    <div class="timer-controls">
+                        <button class="btn-start" onclick="startForTime('ft-s6')">▶️ Démarrer</button>
+                        <button class="btn-pause" onclick="pauseForTime('ft-s6')">⏸️ Stop / Arrivée</button>
+                        <button class="btn-stop" onclick="resetForTime('ft-s6')">⏹️ Réinitialiser</button>
+                        <button class="btn-fs" onclick="toggleFullscreen(this)">⛶ Plein écran</button>
+                    </div>
+                </div>
+
+                <div class="game-block">
+                    <h4>🔥 SITUATION LUDIQUE & DÉFI</h4>
+                    <p><strong>Piège ton Juge (15 min) :</strong> Le prof distribue secrètement des "cartes rôles" aux athlètes : "Athlète parfait" ou "Tricheur subtil" (qui fait exprès une petite faute de posture). Le juge est noté par le prof sur sa capacité à repérer le tricheur sans se faire avoir. Rend le rôle de juge hyper actif avant la vraie évaluation !</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= SÉANCE 7 ================= -->
+        <div id="tab-s7" class="tab-content">
+            <h2 class="section-title">Séance 7 : Répétition Générale (Test)</h2>
+
+            <div class="obj-box">
+                <h4>🎯 Objectifs de la séance</h4>
+                <ul>
+                    <li>Prendre en charge son <strong>échauffement en autonomie</strong> (évalué sur 4 pts le jour J).</li>
+                    <li>Simuler les 2 épreuves officielles (WOD 1 E2MOM + WOD 2 Team WOD) pour <strong>valider son contrat définitif</strong>.</li>
+                    <li>Fiabiliser son regard de juge (défi Piège ton Juge).</li>
+                </ul>
+            </div>
+            
+            <div class="prof-tip">
+                <h4>💡 Conseils pour l'évaluation</h4>
+                <p>C'est la répétition générale. Les élèves testent leur choix de niveaux (1, 2, 3) et leur choix de contrat (20, 30, 40) pour le WOD 1 afin de voir s'ils tiennent les 10 minutes sans exploser en "No Rep".</p>
+            </div>
+
+            <div class="seance-card">
+                <h3>1. Échauffement (15 min)</h3>
+                <ul>
+                    <li>Échauffement pris en charge <strong>en autonomie</strong> par l'athlète (le juge regarde si c'est bien fait, car cela comptera sur 4 points à l'évaluation).</li>
+                </ul>
+
+                <h3>2. Corps de Séance : Les 2 épreuves (50 min)</h3>
+                <ul>
+                    <li><strong>Simulation de l'Épreuve 1 - Individuel (30 min) :</strong>
+                        <ul>
+                            <li>Format : E2MOM 10 min (5 tours de 2 minutes).</li>
+                            <li>L'élève teste son contrat. Doit-il baisser la difficulté pour ne pas faire de "No Rep" ? Doit-il baisser son nombre de répétitions (passer de 40 à 30 reps) ?</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <!-- CHRONO WOD 1 S7 (E2MOM : 5 x 2'00", sans bip à la minute) -->
+                <div class="timer-container">
+                    <h4>⏱️ Chrono WOD 1 : E2MOM - 5 Tours de 2'00"</h4>
+                    <div class="timer-display" id="timer-display-e2-s7">02:00</div>
+                    <div class="timer-round" id="timer-round-e2-s7">Tour 1 / 5</div>
+                    <div class="timer-controls">
+                        <button class="btn-start" onclick="startE2MOM('e2-s7', 5, 120)">▶️ Démarrer</button>
+                        <button class="btn-stop" onclick="resetE2MOM('e2-s7', 5, 120)">⏹️ Réinitialiser</button>
+                        <button class="btn-fs" onclick="toggleFullscreen(this)">⛶ Plein écran</button>
+                    </div>
+                </div>
+
+                <ul>
+                    <li><strong>Simulation de l'Épreuve 2 - Team WOD (20 min) :</strong>
+                        <ul>
+                            <li>Format imposé : 170 répétitions par équipe.</li>
+                            <li>40 MC + 20 Pompes + 30 Squats + 80 JJ. Ils testent leur communication d'équipe.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Validation :</strong> À la fin de l'heure, l'élève valide et signe son contrat définitif pour l'évaluation de la semaine prochaine.</li>
+                </ul>
+
+                <!-- CHRONO WOD 2 S7 (For Time : couleur + note selon le barème) -->
+                <div class="timer-container timer-grade" id="timer-box-ft-s7">
+                    <h4>⏱️ Chrono WOD 2 : FOR TIME - Team WOD 170 Reps (couleur = note)</h4>
+                    <div class="timer-display" id="timer-display-ft-s7">00:00</div>
+                    <div class="timer-round" id="timer-round-ft-s7">Prêt à chronométrer</div>
+                    <div class="timer-controls">
+                        <button class="btn-start" onclick="startGradeTimer('ft-s7')">▶️ Démarrer</button>
+                        <button class="btn-pause" onclick="pauseGradeTimer('ft-s7')">⏸️ Stop / Arrivée</button>
+                        <button class="btn-stop" onclick="resetGradeTimer('ft-s7')">⏹️ Réinitialiser</button>
+                        <button class="btn-fs" onclick="toggleFullscreen(this)">⛶ Plein écran</button>
+                    </div>
+                    <table class="grade-table" id="grade-table-ft-s7"></table>
+                </div>
+
+                <div class="game-block">
+                    <h4>🔥 SITUATION LUDIQUE & DÉFI</h4>
+                    <p><strong>Piège ton Juge (15 min) :</strong> Le prof distribue secrètement des "cartes rôles" aux athlètes : "Athlète parfait" ou "Tricheur subtil" (qui fait exprès une petite faute de posture). Le juge est noté par le prof sur sa capacité à repérer le tricheur sans se faire avoir. Rend le rôle de juge hyper actif avant la vraie évaluation !</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= EVALUATION ================= -->
+        <div id="tab-eval" class="tab-content">
+            <h2 class="section-title">ÉVALUATION FINALE OFFICIELLE</h2>
+
+            <div class="prof-tip" style="background-color: #ECFDF5; border-left-color: #10B981;">
+                <h4>👨‍🏫 Support d'Évaluation (Support Collègues)</h4>
+                <p>Retrouvez le support FPC et la grille globale issus du Google Drive.</p>
+                <a href="https://drive.google.com/file/d/15z_ihtuqPWc3tGLT4uEe28Y9HD4FFWSr/view?usp=sharing" target="_blank" class="btn-student" style="background-color: #10B981; margin-top: 5px;">
+                    📄 Ouvrir le PDF d'Évaluation
+                </a>
+            </div>
+
+            <div class="seance-card" id="card-wod1">
+                <h3>FEUILLE DE MATCH - WOD 1 : E2MOM 10 MIN (5 x 2')</h3>
+                <p class="text-left"><strong>1 mouvement choisi dans chacune des 4 familles.</strong> L'élève choisit le niveau (1 à 3) et l'un des trois contrats de répétitions (20, 30 ou 40 reps par tour).</p>
+                
+                <div style="overflow-x:auto;">
+                    <table>
+                        <tr>
+                            <th class="text-left">Famille</th>
+                            <th>Niveau (1,2,3)</th>
+                            <th>Contrat 20</th>
+                            <th>Contrat 30</th>
+                            <th>Contrat 40</th>
+                            <th class="text-left">No Rep (T1 à T5)</th>
+                        </tr>
+                        <tr>
+                            <td class="text-left"><strong>Mouvement 1</strong></td>
+                            <td>N___</td>
+                            <td>7 reps</td>
+                            <td>10 reps</td>
+                            <td>13 reps</td>
+                            <td class="text-left">R1:_ R2:_ R3:_ R4:_ R5:_</td>
+                        </tr>
+                        <tr>
+                            <td class="text-left"><strong>Mouvement 2</strong></td>
+                            <td>N___</td>
+                            <td>3 reps</td>
+                            <td>5 reps</td>
+                            <td>7 reps</td>
+                            <td class="text-left">R1:_ R2:_ R3:_ R4:_ R5:_</td>
+                        </tr>
+                        <tr>
+                            <td class="text-left"><strong>Mouvement 3</strong></td>
+                            <td>N___</td>
+                            <td>7 reps</td>
+                            <td>10 reps</td>
+                            <td>13 reps</td>
+                            <td class="text-left">R1:_ R2:_ R3:_ R4:_ R5:_</td>
+                        </tr>
+                        <tr>
+                            <td class="text-left"><strong>Mouvement 4</strong></td>
+                            <td>N___</td>
+                            <td>3 reps</td>
+                            <td>5 reps</td>
+                            <td>7 reps</td>
+                            <td class="text-left">R1:_ R2:_ R3:_ R4:_ R5:_</td>
+                        </tr>
+                        <tr style="background-color: #F8FAFC; font-weight: bold;">
+                            <td colspan="2" style="text-align: right;">TOTAL À FAIRE TOUTES LES 2' :</td>
+                            <td>20 Reps</td>
+                            <td>30 Reps</td>
+                            <td>40 Reps</td>
+                            <td class="text-left" style="color: #DC2626;">TOTAL NO REP: ______</td>
+                        </tr>
+                    </table>
+                </div>
+                <button class="btn-print" onclick="printCard('card-wod1')">🖨️ Imprimer la fiche WOD 1 au format PDF</button>
+            </div>
+
+            <div class="seance-card" id="card-wod2">
+                <h3>FEUILLE DE MATCH - WOD 2 : TEAM WOD (170 REPS)</h3>
+                <p class="text-left">Répartition libre avec le partenaire pour finir le plus vite possible.</p>
+                <div style="overflow-x:auto;">
+                    <table>
+                        <tr>
+                            <th class="text-left">Mouvement Imposé</th>
+                            <th>Reps Athlète A</th>
+                            <th>Reps Athlète B</th>
+                            <th class="text-left">No Rep Partenaire</th>
+                        </tr>
+                        <tr><td class="text-left"><strong>40 Mountain Climbers</strong></td><td></td><td></td><td class="text-left"></td></tr>
+                        <tr><td class="text-left"><strong>20 Push Up (Pompes)</strong></td><td></td><td></td><td class="text-left"></td></tr>
+                        <tr><td class="text-left"><strong>30 Squats</strong></td><td></td><td></td><td class="text-left"></td></tr>
+                        <tr><td class="text-left"><strong>80 Jumping Jacks</strong></td><td></td><td></td><td class="text-left"></td></tr>
+                    </table>
+                </div>
+                <p style="margin-top:1rem; font-size: 1.1rem;">⏱️ <strong>Temps estimé :</strong> _____ min _____ s &nbsp; | &nbsp; <strong>Temps réalisé :</strong> _____ min _____ s</p>
+                <button class="btn-print" onclick="printCard('card-wod2')">🖨️ Imprimer la fiche WOD 2 au format PDF</button>
+            </div>
+
+            <div class="seance-card" style="background-color: #EFF6FF; border: 1px solid #BFDBFE;">
+                <h3 style="color: #1D4ED8;">BARÈME ET GRILLE DE NOTATION OFFICIELLE (/20)</h3>
+                
+                <h4>1. NIVEAU DE MAITRISE (/6)</h4>
+                <p>Addition des niveaux de difficulté choisis (/3) + Total NO REP (/3)</p>
+                <ul style="font-size:0.9rem;">
+                    <li><strong>Niveau de difficulté des ateliers :</strong> 12 pts = 3/3 | 11 pts = 2.5/3 | 10 pts = 2.25/3 | 9 pts = 1.75/3 | 8 pts = 1.5/3 | 7 pts = 1.25/3</li>
+                    <li><strong>Nombre total de NO REP :</strong> 0 à 2 = 3/3 | 3 à 4 = 2.5/3 | 5 à 6 = 2.25/3 | 7 à 8 = 1.75/3 | 9 à 10 = 1.5/3 | 11 à 12 = 1.25/3 | 13 à 14 = 1/3 | 15 à 16 = 0.75/3 | Supérieur à 17 = 0.5/3</li>
+                </ul>
+
+                <h4>2. NIVEAU DE PERFORMANCE (/6)</h4>
+                <p>Contrat WOD 1 (/3) + Temps WOD 2 (/3)</p>
+                <ul style="font-size:0.9rem;">
+                    <li><strong>WOD 1 (Contrat E2MOM) :</strong> Contrat 40 = 3/3 | Contrat 30 = 2/3 | Contrat 20 = 1/3</li>
+                    <li><strong>WOD 2 (Temps 170 Reps) :</strong> ≤ 2'20" = 3/3 | ≤ 2'30" = 2.5/3 | ≤ 2'50" = 2/3 | ≤ 3'00" = 1.75/3 | ≤ 3'10" = 1.5/3 | ≤ 3'20" = 1.25/3 | ≤ 3'30" = 1/3 | ≤ 3'50" = 0.75/3 | ≤ 4'10" = 0.5/3</li>
+                </ul>
+
+                <h4>3. MON ÉVALUATION EN TANT QUE JUGE ET COACH (/4)</h4>
+                <ul style="font-size:0.9rem;">
+                    <li><strong>0 pt (SPECTATEUR) :</strong> Comptage erroné, ne comptabilise pas les NO REP, coach absent...</li>
+                    <li><strong>1.5 pts (AMATEUR) :</strong> Attentif mais NO REP approximatifs, compte mais se trompe parfois.</li>
+                    <li><strong>3 pts (CONFIRMÉ) :</strong> Score proche de la réalité - des hésitations - compte à voix haute.</li>
+                    <li><strong>4 pts (PRO) :</strong> Attentif - rigoureux - précis dans le repérage des NO REP. Coach engagé.</li>
+                </ul>
+
+                <h4>4. PRÉPARER SON WOD (/4)</h4>
+                <ul style="font-size:0.9rem;">
+                    <li><strong>0 pt :</strong> Échauffement anecdotique ou inexistant.</li>
+                    <li><strong>1.5 pts :</strong> Insuffisant par manque d'intensité et de variété.</li>
+                    <li><strong>3 pts :</strong> Efficace en intensité et durée mais peu cohérent.</li>
+                    <li><strong>4 pts :</strong> Cohérent, complet et varié.</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Script de gestion des onglets, Chronomètres, Plein écran et Impression -->
+    <script>
+        function openTab(tabId, elmnt) {
+            var tabcontents = document.getElementsByClassName("tab-content");
+            for (var i = 0; i < tabcontents.length; i++) {
+                tabcontents[i].classList.remove("active");
+            }
+            var tablinks = document.getElementsByClassName("nav-wrapper")[0].getElementsByTagName("button");
+            for (var i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+            document.getElementById(tabId).classList.add("active");
+            if(elmnt) {
+                elmnt.classList.add("active");
+                elmnt.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            }
+        }
+
+        // --- Plein écran pour les chronomètres ---
+        function toggleFullscreen(btn) {
+            const container = btn.closest('.timer-container');
+            if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+                if (container.requestFullscreen) {
+                    container.requestFullscreen();
+                } else if (container.webkitRequestFullscreen) {
+                    container.webkitRequestFullscreen();
+                }
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                } else if (document.webkitExitFullscreen) {
+                    document.webkitExitFullscreen();
+                }
+            }
+        }
+
+        document.addEventListener('fullscreenchange', updateFsButtons);
+        document.addEventListener('webkitfullscreenchange', updateFsButtons);
+        function updateFsButtons() {
+            const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+            document.querySelectorAll('.btn-fs').forEach(b => {
+                b.innerText = isFs ? '✖ Quitter plein écran' : '⛶ Plein écran';
+            });
+        }
+
+        function printCard(cardId) {
+            var printContents = document.getElementById(cardId).innerHTML;
+            printContents = printContents.replace(/<button[^>]*btn-print[^>]*>.*?<\/button>/gi, '');
+            
+            var printWindow = window.open('', '', 'height=600,width=800');
+            printWindow.document.write('<html><head><title>Impression Fiche WOD</title>');
+            printWindow.document.write('<style>');
+            printWindow.document.write('body{font-family: Arial, sans-serif; padding: 20px;} ');
+            printWindow.document.write('table{width: 100%; border-collapse: collapse; margin-top: 15px;} ');
+            printWindow.document.write('th, td{border: 1px solid #000; padding: 10px; text-align: center;} ');
+            printWindow.document.write('th{background-color: #f2f2f2;} ');
+            printWindow.document.write('.text-left{text-align: left;} ');
+            printWindow.document.write('.highlight{background-color: #e0e0e0; font-weight: bold;} ');
+            printWindow.document.write('h3{color: #FF6B00; border-bottom: 2px solid #FF6B00; padding-bottom: 5px;}');
+            printWindow.document.write('</style></head><body>');
+            printWindow.document.write(printContents);
+            printWindow.document.write('</body></html>');
+            printWindow.document.close();
+            
+            setTimeout(function() {
+                printWindow.print();
+                printWindow.close();
+            }, 250);
+        }
+
+        // --- Moteur Audio Haute Puissance (Passe au-dessus de Spotify) ---
+        const activeTimers = {};
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playBeep(type) {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const oscillator = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            oscillator.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            
+            if (type === 'end') {
+                oscillator.type = 'sawtooth';
+                oscillator.frequency.setValueAtTime(350, audioCtx.currentTime); 
+                gainNode.gain.setValueAtTime(1.0, audioCtx.currentTime);
+                oscillator.start();
+                oscillator.stop(audioCtx.currentTime + 1.5); 
+            } else if (type === 'countdown') {
+                oscillator.type = 'square';
+                oscillator.frequency.setValueAtTime(660, audioCtx.currentTime);
+                gainNode.gain.setValueAtTime(0.85, audioCtx.currentTime);
+                oscillator.start();
+                oscillator.stop(audioCtx.currentTime + 0.15);
+            } else if (type === 'rest') {
+                oscillator.type = 'square';
+                oscillator.frequency.setValueAtTime(550, audioCtx.currentTime);
+                gainNode.gain.setValueAtTime(0.85, audioCtx.currentTime);
+                oscillator.start();
+                oscillator.stop(audioCtx.currentTime + 0.4);
+            } else {
+                oscillator.type = 'square';
+                oscillator.frequency.setValueAtTime(1000, audioCtx.currentTime);
+                gainNode.gain.setValueAtTime(1.0, audioCtx.currentTime);
+                oscillator.start();
+                oscillator.stop(audioCtx.currentTime + 0.5);
+            }
+        }
+
+        function formatTime(seconds) {
+            const m = Math.floor(seconds / 60);
+            const s = seconds % 60;
+            return (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
+        }
+
+        function clearTimerById(id) {
+            if (activeTimers[id]) {
+                clearInterval(activeTimers[id]);
+                delete activeTimers[id];
+            }
+        }
+
+        // --- 1. CHRONO TABATA (20s Effort / 10s Repos x 8) ---
+        function startTabata(id) {
+            clearTimerById(id);
+            let round = 1;
+            let isWork = true;
+            let time = 20;
+            const display = document.getElementById('timer-display-' + id);
+            const roundEl = document.getElementById('timer-round-' + id);
+
+            display.innerText = formatTime(time);
+            roundEl.innerText = "🔥 EFFORT - Round 1 / 8";
+            roundEl.style.color = "#6EE7B7";
+            playBeep('start');
+
+            activeTimers[id] = setInterval(() => {
+                time--;
+                if (time === 3 || time === 2 || time === 1) {
+                    playBeep('countdown');
+                }
+                if (time <= 0) {
+                    if (isWork) {
+                        if (round === 8) {
+                            clearTimerById(id);
+                            display.innerText = "00:00";
+                            roundEl.innerText = "✅ FIN DU TABATA !";
+                            roundEl.style.color = "#10B981";
+                            playBeep('end');
+                            return;
+                        }
+                        isWork = false;
+                        time = 10;
+                        roundEl.innerText = "😮‍💨 REPOS - Round " + round + " / 8";
+                        roundEl.style.color = "#FDE047";
+                        playBeep('rest');
+                    } else {
+                        isWork = true;
+                        round++;
+                        time = 20;
+                        roundEl.innerText = "🔥 EFFORT - Round " + round + " / 8";
+                        roundEl.style.color = "#6EE7B7";
+                        playBeep('start');
+                    }
+                }
+                display.innerText = formatTime(time);
+            }, 1000);
+        }
+
+        function resetTabata(id) {
+            clearTimerById(id);
+            document.getElementById('timer-display-' + id).innerText = "00:20";
+            const roundEl = document.getElementById('timer-round-' + id);
+            roundEl.innerText = "Prêt - Round 1 / 8";
+            roundEl.style.color = "#94A3B8";
+        }
+
+        // --- 2. CHRONO EMOM / E2MOM (Bip à chaque minute + 3 petits bips avant) ---
+        function startIntervalTimer(id, totalSeconds, intervalSeconds, label) {
+            clearTimerById(id);
+            let remaining = totalSeconds;
+            const totalRounds = totalSeconds / intervalSeconds;
+            const display = document.getElementById('timer-display-' + id);
+            const roundEl = document.getElementById('timer-round-' + id);
+
+            display.innerText = formatTime(remaining);
+            roundEl.innerText = label + " 1 / " + totalRounds;
+            roundEl.style.color = "#94A3B8";
+            playBeep('start');
+
+            activeTimers[id] = setInterval(() => {
+                remaining--;
+                display.innerText = formatTime(remaining);
+
+                if (remaining > 0) {
+                    const currentRound = Math.floor((totalSeconds - remaining) / intervalSeconds) + 1;
+                    roundEl.innerText = label + " " + currentRound + " / " + totalRounds;
+
+                    const secInMin = remaining % 60;
+                    if (secInMin === 3 || secInMin === 2 || secInMin === 1) {
+                        playBeep('countdown');
+                    }
+                    if (secInMin === 0) {
+                        playBeep('round');
+                    }
+                } else {
+                    clearTimerById(id);
+                    roundEl.innerText = "✅ FIN DU WOD !";
+                    roundEl.style.color = "#10B981";
+                    playBeep('end');
+                }
+            }, 1000);
+        }
+
+        function resetIntervalTimer(id, totalSeconds, totalRounds, label) {
+            clearTimerById(id);
+            document.getElementById('timer-display-' + id).innerText = formatTime(totalSeconds);
+            const roundEl = document.getElementById('timer-round-' + id);
+            roundEl.innerText = label + " 1 / " + totalRounds;
+            roundEl.style.color = "#94A3B8";
+        }
+
+        // --- 3. CHRONO AMRAP (Bip à chaque minute + 3 petits bips avant) ---
+        function startAMRAP(id, totalSeconds) {
+            clearTimerById(id);
+            let remaining = totalSeconds;
+            const display = document.getElementById('timer-display-' + id);
+            const roundEl = document.getElementById('timer-round-' + id);
+
+            display.innerText = formatTime(remaining);
+            roundEl.innerText = "En cours - Gère ton allure !";
+            roundEl.style.color = "#A5B4FC";
+            playBeep('start');
+
+            activeTimers[id] = setInterval(() => {
+                remaining--;
+                display.innerText = formatTime(remaining);
+
+                if (remaining > 0) {
+                    const secInMin = remaining % 60;
+                    if (secInMin === 3 || secInMin === 2 || secInMin === 1) {
+                        playBeep('countdown');
+                    }
+                    if (secInMin === 0) {
+                        playBeep('round');
+                    }
+                } else {
+                    clearTimerById(id);
+                    roundEl.innerText = "✅ TIME CAP !";
+                    roundEl.style.color = "#10B981";
+                    playBeep('end');
+                }
+            }, 1000);
+        }
+
+        function resetAMRAP(id, totalSeconds) {
+            clearTimerById(id);
+            document.getElementById('timer-display-' + id).innerText = formatTime(totalSeconds);
+            const roundEl = document.getElementById('timer-round-' + id);
+            roundEl.innerText = "Tourne à ton rythme !";
+            roundEl.style.color = "#A5B4FC";
+        }
+
+        // --- 4. CHRONO DEATH BY (20 min - Pénalité croissante : 4 / 5 / 6 Burpees) ---
+        function getDeathByBurpees(min) {
+            if (min <= 10) return 4;
+            if (min <= 15) return 5;
+            return 6;
+        }
+
+        function startDeathBy(id) {
+            clearTimerById(id);
+            let minute = 1;
+            let remaining = 60;
+            const display = document.getElementById('timer-display-' + id);
+            const roundEl = document.getElementById('timer-round-' + id);
+
+            display.innerText = formatTime(remaining);
+            roundEl.innerText = "Minute 1 : 4 Burpees + 1 Rep";
+            roundEl.style.color = "#FCA5A5";
+            playBeep('start');
+
+            activeTimers[id] = setInterval(() => {
+                remaining--;
+                if (remaining === 3 || remaining === 2 || remaining === 1) {
+                    playBeep('countdown');
+                }
+                if (remaining <= 0) {
+                    minute++;
+                    if (minute > 20) {
+                        clearTimerById(id);
+                        display.innerText = "00:00";
+                        roundEl.innerText = "✅ FIN DU DEATH BY (20 min) !";
+                        roundEl.style.color = "#10B981";
+                        playBeep('end');
+                        return;
+                    }
+                    remaining = 60;
+                    const burpees = getDeathByBurpees(minute);
+                    roundEl.innerText = "Minute " + minute + " : " + burpees + " Burpees + " + minute + " Reps";
+                    playBeep('round');
+                }
+                display.innerText = formatTime(remaining);
+            }, 1000);
+        }
+
+        function resetDeathBy(id) {
+            clearTimerById(id);
+            document.getElementById('timer-display-' + id).innerText = "01:00";
+            const roundEl = document.getElementById('timer-round-' + id);
+            roundEl.innerText = "Minute 1 : 4 Burpees + 1 Rep";
+            roundEl.style.color = "#FCA5A5";
+        }
+
+        // --- 5. CHRONO FOR TIME (Croissant + bip chaque minute et 3 bips avant) ---
+        const forTimeElapsed = {};
+
+        function startForTime(id) {
+            clearTimerById(id);
+            if (forTimeElapsed[id] === undefined) forTimeElapsed[id] = 0;
+            const display = document.getElementById('timer-display-' + id);
+            const roundEl = document.getElementById('timer-round-' + id);
+
+            roundEl.innerText = "⏱️ Chronométrage en cours...";
+            roundEl.style.color = "#7DD3FC";
+            playBeep('start');
+
+            activeTimers[id] = setInterval(() => {
+                forTimeElapsed[id]++;
+                display.innerText = formatTime(forTimeElapsed[id]);
+
+                const secInMin = forTimeElapsed[id] % 60;
+                if (secInMin === 57 || secInMin === 58 || secInMin === 59) {
+                    playBeep('countdown');
+                }
+                if (secInMin === 0) {
+                    playBeep('round');
+                }
+            }, 1000);
+        }
+
+        function pauseForTime(id) {
+            clearTimerById(id);
+            const roundEl = document.getElementById('timer-round-' + id);
+            roundEl.innerText = "🏁 Temps arrêté : " + formatTime(forTimeElapsed[id] || 0);
+            roundEl.style.color = "#10B981";
+            playBeep('end');
+        }
+
+        function resetForTime(id) {
+            clearTimerById(id);
+            forTimeElapsed[id] = 0;
+            document.getElementById('timer-display-' + id).innerText = "00:00";
+            const roundEl = document.getElementById('timer-round-' + id);
+            roundEl.innerText = "Prêt à chronométrer";
+            roundEl.style.color = "#94A3B8";
+        }
+        // --- 6. CHRONO E2MOM SANS BIP A LA MINUTE (N tours de X secondes) ---
+        function startE2MOM(id, rounds, roundSec) {
+            clearTimerById(id);
+            let round = 1;
+            let remaining = roundSec;
+            const display = document.getElementById('timer-display-' + id);
+            const roundEl = document.getElementById('timer-round-' + id);
+
+            display.innerText = formatTime(remaining);
+            roundEl.innerText = "Tour 1 / " + rounds;
+            roundEl.style.color = "#94A3B8";
+            playBeep('start');
+
+            activeTimers[id] = setInterval(() => {
+                remaining--;
+                if (remaining <= 0) {
+                    if (round >= rounds) {
+                        clearTimerById(id);
+                        display.innerText = "00:00";
+                        roundEl.innerText = "✅ FIN DU WOD !";
+                        roundEl.style.color = "#10B981";
+                        playBeep('end');
+                        return;
+                    }
+                    round++;
+                    remaining = roundSec;
+                    roundEl.innerText = "Tour " + round + " / " + rounds;
+                    playBeep('round');
+                } else if (remaining <= 3) {
+                    playBeep('countdown');
+                }
+                display.innerText = formatTime(remaining);
+            }, 1000);
+        }
+
+        function resetE2MOM(id, rounds, roundSec) {
+            clearTimerById(id);
+            document.getElementById('timer-display-' + id).innerText = formatTime(roundSec);
+            const roundEl = document.getElementById('timer-round-' + id);
+            roundEl.innerText = "Tour 1 / " + rounds;
+            roundEl.style.color = "#94A3B8";
+        }
+
+        // --- 7. CHRONO FOR TIME AVEC COULEUR = NOTE (barème WOD 2) ---
+        // max = temps limite (en secondes, inclus) pour obtenir la note
+        const GRADE_STEPS = [
+            { max: 140, note: "3",    bg: "#006B35", fg: "#FFFFFF" },
+            { max: 150, note: "2,5",  bg: "#00A24B", fg: "#FFFFFF" },
+            { max: 170, note: "2",    bg: "#5DBB3A", fg: "#0F172A" },
+            { max: 180, note: "1,75", bg: "#8CCB3C", fg: "#0F172A" },
+            { max: 190, note: "1,5",  bg: "#B5D93F", fg: "#0F172A" },
+            { max: 200, note: "1,25", bg: "#FFC000", fg: "#0F172A" },
+            { max: 210, note: "1",    bg: "#FF9F00", fg: "#0F172A" },
+            { max: 230, note: "0,75", bg: "#F03A2E", fg: "#FFFFFF" },
+            { max: 250, note: "0,5",  bg: "#C00000", fg: "#FFFFFF" }
+        ];
+        const GRADE_OVER = { bg: "#7F0000", fg: "#FFFFFF" };
+        const GRADE_IDLE = { bg: "#0F172A", fg: "#FFFFFF" };
+        const gradeElapsed = {};   // millisecondes écoulées par chrono
+        const gradeStepIdx = {};   // palier affiché (évite de tout redessiner)
+
+        function fmtLimit(sec) {
+            const s = sec % 60;
+            return Math.floor(sec / 60) + "'" + (s < 10 ? "0" + s : s) + '"';
+        }
+
+        function getGradeIndex(sec) {
+            for (let i = 0; i < GRADE_STEPS.length; i++) {
+                if (sec <= GRADE_STEPS[i].max) return i;
+            }
+            return GRADE_STEPS.length; // hors barème
+        }
+
+        function initGradeTable(id) {
+            const t = document.getElementById('grade-table-' + id);
+            if (!t) return;
+            t.innerHTML = GRADE_STEPS.map(function (g) {
+                return '<tr class="grade-row" style="background-color:' + g.bg + ';color:' + g.fg + ';">' +
+                       '<td>≤ ' + fmtLimit(g.max) + '</td><td>' + g.note + ' / 3</td></tr>';
+            }).join('');
+        }
+
+        function applyGradeStyle(id, idx) {
+            const box = document.getElementById('timer-box-' + id);
+            const rows = box.querySelectorAll('.grade-row');
+            const c = (idx === null) ? GRADE_IDLE : (idx >= GRADE_STEPS.length ? GRADE_OVER : GRADE_STEPS[idx]);
+            box.style.backgroundColor = c.bg;
+            box.style.color = c.fg;
+            rows.forEach(function (r, i) { r.classList.toggle('active', i === idx); });
+        }
+
+        function gradeLabel(idx) {
+            if (idx >= GRADE_STEPS.length) return "Hors barème (> " + fmtLimit(GRADE_STEPS[GRADE_STEPS.length - 1].max) + ")";
+            return GRADE_STEPS[idx].note + " / 3";
+        }
+
+        function startGradeTimer(id) {
+            clearTimerById(id);
+            if (gradeElapsed[id] === undefined) gradeElapsed[id] = 0;
+            const display = document.getElementById('timer-display-' + id);
+            const roundEl = document.getElementById('timer-round-' + id);
+            const startTs = Date.now() - gradeElapsed[id];
+            playBeep('start');
+
+            const tick = function () {
+                gradeElapsed[id] = Date.now() - startTs;
+                const sec = Math.floor(gradeElapsed[id] / 1000);
+                display.innerText = formatTime(sec);
+                const idx = getGradeIndex(sec);
+                if (gradeStepIdx[id] !== idx) {
+                    gradeStepIdx[id] = idx;
+                    applyGradeStyle(id, idx);
+                }
+                roundEl.innerText = "Note actuelle : " + gradeLabel(idx);
+            };
+            tick();
+            activeTimers[id] = setInterval(tick, 200);
+        }
+
+        function pauseGradeTimer(id) {
+            clearTimerById(id);
+            const sec = Math.floor((gradeElapsed[id] || 0) / 1000);
+            const idx = getGradeIndex(sec);
+            const roundEl = document.getElementById('timer-round-' + id);
+            roundEl.innerText = "🏁 Temps : " + formatTime(sec) + " → Note : " + gradeLabel(idx);
+            playBeep('end');
+        }
+
+        function resetGradeTimer(id) {
+            clearTimerById(id);
+            gradeElapsed[id] = 0;
+            gradeStepIdx[id] = undefined;
+            document.getElementById('timer-display-' + id).innerText = "00:00";
+            document.getElementById('timer-round-' + id).innerText = "Prêt à chronométrer";
+            applyGradeStyle(id, null);
+        }
+
+        initGradeTable('ft-s7');
+    </script>
+</body>
+</html>
